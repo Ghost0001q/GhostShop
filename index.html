@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GhostShop— Responsive E-Commerce Template</title>
+  <style>
+    :root{
+      --accent:#ff6a00;
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --radius:12px;
+      --shadow:0 6px 18px rgba(15,23,42,0.08);
+      font-family:Inter, system-ui, sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:#0f172a}
+    a{text-decoration:none;color:inherit}
+
+    header{background:white;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+    .nav-container{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+    .logo{font-weight:700;font-size:22px;color:var(--accent)}
+    .nav-right{display:flex;align-items:center;gap:15px}
+    .cart-icon{position:relative;cursor:pointer}
+    .cart-icon span{position:absolute;top:-6px;right:-10px;background:var(--accent);color:#fff;border-radius:50%;font-size:12px;padding:2px 6px}
+
+    .nav-links{display:flex;gap:20px;align-items:center}
+    .nav-links a{color:#111;font-weight:500;transition:.3s}
+    .nav-links a:hover{color:var(--accent)}
+
+    .hamburger{display:none;flex-direction:column;cursor:pointer;width:25px;gap:5px}
+    .bar{height:3px;width:100%;background-color:#111;border-radius:10px;transition:.3s}
+
+    @media(max-width:768px){
+      .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:200px;background:white;flex-direction:column;justify-content:center;align-items:center;gap:30px;transition:right .4s ease;box-shadow:-2px 0 10px rgba(0,0,0,0.1)}
+      .nav-links.active{right:0}
+      .hamburger{display:flex}
+    }
+
+    .hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1200px;margin:50px auto;padding:0 20px}
+    .hero-text{flex:1 1 400px}
+    .hero-text h1{font-size:2.5rem;margin-bottom:10px;color:var(--accent)}
+    .hero-text p{font-size:1rem;color:var(--muted)}
+    .hero-img{flex:1 1 300px;text-align:center}
+    .hero-img img{width:100%;max-width:400px;border-radius:12px}
+
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1200px;margin:40px auto;padding:0 20px}
+    .product{background:var(--card);padding:15px;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;transition:transform .3s}
+    .product:hover{transform:translateY(-5px)}
+    .product img{width:100%;height:200px;object-fit:cover;border-radius:10px}
+    .product h3{margin:10px 0}
+    .product p{color:var(--muted);margin-bottom:10px}
+    .product button{background:var(--accent);border:none;color:white;padding:10px 20px;border-radius:8px;cursor:pointer;transition:.3s}
+    .product button:hover{background:#ff7f2a}
+
+    /* Cart Drawer */
+    .cart-drawer{position:fixed;top:0;right:-100%;width:320px;height:100vh;background:white;box-shadow:-2px 0 10px rgba(0,0,0,0.1);transition:right .4s ease;z-index:200;padding:20px;display:flex;flex-direction:column}
+    .cart-drawer.active{right:0}
+    .cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .cart-items{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:15px}
+    .cart-item{display:flex;align-items:center;gap:10px;background:var(--bg);padding:10px;border-radius:8px}
+    .cart-item img{width:60px;height:60px;object-fit:cover;border-radius:6px}
+    .cart-item-info{flex:1}
+    .cart-item-info h4{font-size:14px;margin-bottom:5px}
+    .cart-item-info p{font-size:13px;color:var(--muted)}
+    .remove-btn{background:none;border:none;color:red;cursor:pointer;font-size:14px}
+    .cart-footer{margin-top:20px;border-top:1px solid #ddd;padding-top:10px}
+    .cart-footer p{display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px}
+    .checkout-btn{background:var(--accent);color:white;border:none;padding:10px 20px;border-radius:8px;width:100%;cursor:pointer;font-weight:600}
+    .checkout-btn:hover{background:#ff7f2a}
+
+    /* Contact Section */
+    .contact{max-width:1000px;margin:60px auto;padding:40px 20px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .contact h2{text-align:center;color:var(--accent);margin-bottom:20px;font-size:2rem}
+    .contact p{text-align:center;color:var(--muted);margin-bottom:30px}
+    .contact form{display:grid;gap:20px}
+    .contact input,.contact textarea{padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;width:100%}
+    .contact button{background:var(--accent);color:#fff;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;transition:.3s;width:fit-content;justify-self:center}
+    .contact button:hover{background:#ff7f2a}
+
+    footer{background:#111;color:white;text-align:center;padding:20px;margin-top:40px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">GhostShop</div>
+      <div class="nav-right">
+        <nav class="nav-links" id="navLinks">
+          <a href="#">Home</a>
+          <a href="#products">Shop</a>
+          <a href="#">Deals</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="cart-icon" id="cartIcon">🛒<span id="cartCount">0</span></div>
+        <div class="hamburger" id="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Discover Your Style</h1>
+      <p>GhostShop brings you premium products at unbeatable prices. Explore our collection today!</p>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=60" alt="Shopping">
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="product" data-name="Sporty Sneakers" data-price="45000" data-img="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=60">
+      <img src="Sporty Sneakers.jpg" alt="Sneakers">
+      <h3>Sporty Sneakers</h3>
+      <p>₦45,000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Android Smartphone" data-price="85000" data-img="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=60">
+      <img src="Android Smartphone.jpg" alt="Phone">
+      <h3>Android Smartphone</h3>
+      <p>₦85,000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="High-End Laptop" data-price="320000" data-img="https://images.unsplash.com/photo-1585386959984-a4155223169b?auto=format&fit=crop&w=800&q=60">
+      <img src="High-End Laptop.jpg" alt="Laptop">
+      <h3>High-End Laptop</h3>
+      <p>₦320,000</p>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+  </section>
+
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart">✖</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <p>Total: <span id="cartTotal">₦0</span></p>
+      <button class="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions or need support? Send us a message below.</p>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 GhostShop. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const hamburger=document.getElementById('hamburger');
+    const navLinks=document.getElementById('navLinks');
+    hamburger.addEventListener('click',()=>{
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('open');
+      const bars=hamburger.querySelectorAll('.bar');
+      if(hamburger.classList.contains('open')){
+        bars[0].style.transform='rotate(45deg) translate(5px,5px)';
+        bars[1].style.opacity='0';
+        bars[2].style.transform='rotate(-45deg) translate(6px,-6px)';
+      }else{
+        bars.forEach(b=>{b.style.transform='';b.style.opacity='1'});
+      }
+    });
+
+    // Cart Functionality
+    const cartIcon=document.getElementById('cartIcon');
+    const cartDrawer=document.getElementById('cartDrawer');
+    const closeCart=document.getElementById('closeCart');
+    const cartItemsContainer=document.getElementById('cartItems');
+    const cartCount=document.getElementById('cartCount');
+    const cartTotal=document.getElementById('cartTotal');
+    let cart=[];
+
+    function updateCart(){
+      cartItemsContainer.innerHTML='';
+      let total=0;
+      cart.forEach((item,index)=>{
+        const div=document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML=`
+          <img src="${item.img}" alt="${item.name}">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <p>₦${item.price.toLocaleString()}</p>
+          </div>
+          <button class="remove-btn" data-index="${index}">Remove</button>`;
+        cartItemsContainer.appendChild(div);
+        total+=item.price;
+      });
+      cartTotal.textContent='₦'+total.toLocaleString();
+      cartCount.textContent=cart.length;
+      document.querySelectorAll('.remove-btn').forEach(btn=>{
+        btn.addEventListener('click',e=>{
+          const index=e.target.dataset.index;
+          cart.splice(index,1);
+          updateCart();
+        });
+      });
+    }
+// JavaScript snippet
+const checkoutBtn = document.querySelector('.checkout-btn');
+if (checkoutBtn) {
+checkoutBtn.addEventListener('click', (e) => {
+e.preventDefault();
+window.location.href = 'checkout.html';
+});
+}
+    document.querySelectorAll('.add-cart').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const product=btn.closest('.product');
+        const item={
+          name:product.dataset.name,
+          price:parseFloat(product.dataset.price),
+          img:product.dataset.img
+        };
+        cart.push(item);
+        updateCart();
+        cartDrawer.classList.add('active');
+      });
+    });
+
+
+    cartIcon.addEventListener('click',()=>cartDrawer.classList.add('active'));
+    closeCart.addEventListener('click',()=>cartDrawer.classList.remove('active'));
+
+  </script>
+</body>
+</html>

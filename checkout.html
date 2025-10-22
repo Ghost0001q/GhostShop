@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GhostShop | Checkout</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #3b0066, #000);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .checkout-container {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 2em;
+      font-weight: bold;
+      color: #b388ff;
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 1px solid #b388ff;
+      color: #b388ff;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 0.9em;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #b388ff;
+      color: #000;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+    }
+
+    input, select {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 1em;
+    }
+
+    .place-order {
+      background: #b388ff;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .place-order:hover {
+      background: #d1b3ff;
+      transform: translateY(-2px);
+    }
+
+    /* Success Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-content {
+      background: #111;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 400px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 0 15px #b388ff;
+    }
+
+    .modal-content h3 {
+      color: #b388ff;
+      margin-bottom: 10px;
+    }
+
+    .close-modal {
+      background: #b388ff;
+      color: #000;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .checkout-container {
+        padding: 20px;
+      }
+      .logo {
+        font-size: 1.6em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-container">
+    <div class="logo">GhostShop</div>
+    <button class="back-btn" onclick="window.location.href='index.html'">← Back to Shop</button>
+    <h2>Checkout</h2>
+    <form id="checkoutForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="text" id="address" placeholder="Shipping Address" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <select id="payment" required>
+        <option value="">Select Payment Method</option>
+        <option value="card">Credit/Debit Card</option>
+        <option value="cod">Cash on Delivery</option>
+      </select>
+      <button type="submit" class="place-order">Place Order</button>
+    </form>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <h3>🎉 Order Placed Successfully!</h3>
+      <p>Thank you for shopping with GhostShop.</p>
+      <button class="close-modal" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('checkoutForm');
+    const modal = document.getElementById('successModal');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      modal.style.display = 'flex';
+    });
+
+    function closeModal() {
+      modal.style.display = 'none';
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
